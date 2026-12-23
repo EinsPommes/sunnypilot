@@ -45,7 +45,7 @@ def create_mock_submaster(v_ego=0.0, standstill=True, experimental_mode=True, sh
   }
 
   sm = MagicMock()
-  sm.__getitem__.side_effect = lambda k: mock_dict.get(k, MagicMock(unixTimestampMillis=0.0))
+  sm.__getitem__.side_effect = lambda k: mock_dict.get(k, MagicMock(hasFix=False))
   sm.data = mock_dict
   sm.__contains__.side_effect = lambda k: k in mock_dict
   return sm
